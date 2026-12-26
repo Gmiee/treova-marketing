@@ -282,8 +282,10 @@ footer h2{margin:0 auto 30px;font-size:clamp(40px,7vw,76px)}
 <p class="sub reveal" style="margin:16px auto 0">Tell us about your business. We will call you back on WhatsApp — no spam, no obligation.</p>
 <form class="lead-form reveal" id="leadForm" novalidate>
 <label for="lfName">Your name</label><input id="lfName" name="name" autocomplete="name" placeholder="e.g. Rahul Sharma" required>
+<label for="lfDesignation">Designation</label><input id="lfDesignation" name="designation" autocomplete="organization-title" placeholder="e.g. Owner / Doctor / Manager" required>
 <label for="lfBusiness">Business name</label><input id="lfBusiness" name="businessName" placeholder="e.g. Sharma Dental Clinic" required>
 <label for="lfWa">WhatsApp number</label><input id="lfWa" name="whatsapp" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="13" required>
+<label for="lfEmail">Email ID</label><input id="lfEmail" name="email" type="email" autocomplete="email" placeholder="e.g. rahul@gmail.com" required>
 <label for="lfNeed">What do you need?</label>
 <select id="lfNeed" name="need">
 <option>More customers / leads</option><option>Meta Ads</option><option>Google SEO &amp; reviews</option><option>Social media management</option><option>Branding &amp; design</option><option>Something else</option>
@@ -332,17 +334,21 @@ lf.addEventListener('submit',async e=>{
  e.preventDefault();
  const err=document.getElementById('lfErr'),b=document.getElementById('lfBtn');
  const name=document.getElementById('lfName').value.trim();
+ const designation=document.getElementById('lfDesignation').value.trim();
  const businessName=document.getElementById('lfBusiness').value.trim();
+ const email=document.getElementById('lfEmail').value.trim().toLowerCase();
  const wa=document.getElementById('lfWa').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
  const need=document.getElementById('lfNeed').value;
  const message=document.getElementById('lfMsg').value.trim();
  const hp=lf.querySelector('[name=hp_field_9x]').value;
  if(name.length<2){err.textContent='Please enter your name.';return}
+ if(designation.length<2){err.textContent='Please enter your designation.';return}
  if(businessName.length<2){err.textContent='Please enter your business name.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please enter a valid email ID.';return}
  if(!/^[6-9]\d{9}$/.test(wa)){err.textContent='Please enter a valid 10-digit WhatsApp number.';return}
  err.textContent='';b.disabled=true;b.textContent='Sending…';
  try{
-  const payload={name,businessName,whatsapp:wa,need,message,company_website:hp,source:'website-form'};
+  const payload={name,designation,businessName,whatsapp:wa,email,need,message,company_website:hp,source:'website-form'};
   // Google Sheet endpoint: JK Apps Script deploy karke /exec URL yahan daalega (tab tak khaali = sirf audit admin)
   const SHEET_LEAD_URL='https://script.google.com/macros/s/AKfycbxz8ikqosnMlg-eFQzJFSYDed0NEv5N-3wsg_h79SDwUeaaM_dFDDasdVq5J9wt9cQBkw/exec';
   const sheetReq=SHEET_LEAD_URL?fetch(SHEET_LEAD_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,secret:'ee75e7bfd137fd238b99510790ecf83c'})}).catch(()=>null):Promise.resolve(null);
