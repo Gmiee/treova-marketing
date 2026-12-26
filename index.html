@@ -289,7 +289,7 @@ footer h2{margin:0 auto 30px;font-size:clamp(40px,7vw,76px)}
 <option>More customers / leads</option><option>Meta Ads</option><option>Google SEO &amp; reviews</option><option>Social media management</option><option>Branding &amp; design</option><option>Something else</option>
 </select>
 <label for="lfMsg">Anything we should know? (optional)</label><textarea id="lfMsg" name="message" rows="3" placeholder="Tell us about your goal"></textarea>
-<input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp" name="hp_field_9x" tabindex="-1" autocomplete="new-password" aria-hidden="true">
 <div class="err" id="lfErr" role="alert"></div>
 <button class="btn btn-g" type="submit" id="lfBtn">Request Free Callback</button>
 </form>
@@ -336,7 +336,7 @@ lf.addEventListener('submit',async e=>{
  const wa=document.getElementById('lfWa').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
  const need=document.getElementById('lfNeed').value;
  const message=document.getElementById('lfMsg').value.trim();
- const hp=lf.querySelector('[name=company_website]').value;
+ const hp=lf.querySelector('[name=hp_field_9x]').value;
  if(name.length<2){err.textContent='Please enter your name.';return}
  if(businessName.length<2){err.textContent='Please enter your business name.';return}
  if(!/^[6-9]\d{9}$/.test(wa)){err.textContent='Please enter a valid 10-digit WhatsApp number.';return}
@@ -345,8 +345,8 @@ lf.addEventListener('submit',async e=>{
   const payload={name,businessName,whatsapp:wa,need,message,company_website:hp,source:'website-form'};
   // Google Sheet endpoint: JK Apps Script deploy karke /exec URL yahan daalega (tab tak khaali = sirf audit admin)
   const SHEET_LEAD_URL='https://script.google.com/macros/s/AKfycbxz8ikqosnMlg-eFQzJFSYDed0NEv5N-3wsg_h79SDwUeaaM_dFDDasdVq5J9wt9cQBkw/exec';
-  if(SHEET_LEAD_URL){fetch(SHEET_LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,secret:'ee75e7bfd137fd238b99510790ecf83c'})}).catch(()=>{})}
-  const r=await fetch('https://treova-audit-tool.vercel.app/api/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const sheetReq=SHEET_LEAD_URL?fetch(SHEET_LEAD_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,secret:'ee75e7bfd137fd238b99510790ecf83c'})}).catch(()=>null):Promise.resolve(null);
+  const [r]=await Promise.all([fetch('https://treova-audit-tool.vercel.app/api/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),sheetReq]);
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(d.error||'Something went wrong. Please try again.');
   lf.innerHTML='<div class="thanks"><h3>Thank you, '+name.split(' ')[0]+'! 🎉</h3><p>Your callback request is saved. We will WhatsApp you shortly. Want a faster reply?</p><a class="btn btn-g" href="https://wa.me/918320417408?text='+encodeURIComponent('Hi Treova, I am '+name+' from '+businessName+'. I just requested a free callback.')+'">Chat on WhatsApp</a></div>';
