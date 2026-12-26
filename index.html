@@ -342,7 +342,11 @@ lf.addEventListener('submit',async e=>{
  if(!/^[6-9]\d{9}$/.test(wa)){err.textContent='Please enter a valid 10-digit WhatsApp number.';return}
  err.textContent='';b.disabled=true;b.textContent='Sending…';
  try{
-  const r=await fetch('https://treova-audit-tool.vercel.app/api/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,businessName,whatsapp:wa,need,message,company_website:hp})});
+  const payload={name,businessName,whatsapp:wa,need,message,company_website:hp,source:'website-form'};
+  // Google Sheet endpoint: JK Apps Script deploy karke /exec URL yahan daalega (tab tak khaali = sirf audit admin)
+  const SHEET_LEAD_URL='';
+  if(SHEET_LEAD_URL){fetch(SHEET_LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...payload,secret:'ee75e7bfd137fd238b99510790ecf83c'})}).catch(()=>{})}
+  const r=await fetch('https://treova-audit-tool.vercel.app/api/callback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const d=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(d.error||'Something went wrong. Please try again.');
   lf.innerHTML='<div class="thanks"><h3>Thank you, '+name.split(' ')[0]+'! 🎉</h3><p>Your callback request is saved. We will WhatsApp you shortly. Want a faster reply?</p><a class="btn btn-g" href="https://wa.me/918320417408?text='+encodeURIComponent('Hi Treova, I am '+name+' from '+businessName+'. I just requested a free callback.')+'">Chat on WhatsApp</a></div>';
