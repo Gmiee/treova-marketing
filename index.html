@@ -169,6 +169,8 @@ body.menu-open .wa{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(max-width:860px){.about-box{grid-template-columns:1fr}}
 .about-points{display:grid;gap:14px}
 .about-points div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-weight:650}
+.portfolio-grid{grid-template-columns:repeat(2,1fr)}@media(max-width:620px){.portfolio-grid{grid-template-columns:1fr}}
+@media(max-width:1120px){.links{display:none}.burger{display:flex}.head-right{display:none}}
 .work-cta{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:clamp(36px,6vw,64px)}
 .work-cta h3{font-size:clamp(28px,4vw,42px);margin-bottom:14px}.work-cta p{color:var(--mut);max-width:620px;margin:0 auto 28px}
 </style></head><body>
@@ -321,7 +323,7 @@ body.menu-open .wa{opacity:0;pointer-events:none;transform:translateY(12px)}
 <section id="portfolio" style="padding-top:20px"><div class="wrap">
 <div class="kicker reveal">Our Work</div><h2 class="reveal">See the work, <span class="grad">not just the words.</span></h2>
 <p class="sub reveal">Browse Treova design and video-editing samples in our public portfolio folder.</p>
-<div class="simple-grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="simple-grid portfolio-grid">
 <article class="mini-card reveal"><div class="ico">🎨</div><h3>Designing</h3><p>Brand creatives, social posts and marketing designs.</p></article>
 <article class="mini-card reveal"><div class="ico">🎬</div><h3>Editing</h3><p>Reels, videos and edited creative samples.</p></article>
 </div>
