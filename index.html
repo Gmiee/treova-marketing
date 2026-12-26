@@ -46,11 +46,11 @@ header .btn-sm{padding:9px 12px;font-size:11.5px;white-space:nowrap}
 }
 .links{display:flex;gap:30px}.links a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
 .links a:hover{color:#f472b6}
-.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:.25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 30px;border-radius:999px;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;transition:.25s}
 .btn:hover{transform:translateY(-3px)}
 .btn-g{background:var(--grad);color:#fff;box-shadow:0 12px 34px rgba(124,58,237,.45)}
 .btn-o{border:1.5px solid var(--line);color:var(--text)}
-.btn-sm{padding:11px 22px;font-size:14px}
+.btn-sm{min-height:44px;padding:10px 22px;font-size:14px}
 @media(max-width:900px){.links{display:none}}
 
 /* Hamburger menu */
@@ -60,13 +60,13 @@ header .btn-sm{padding:9px 12px;font-size:11.5px;white-space:nowrap}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mmenu{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
-.mmenu.open{max-height:560px}
+.mmenu.open{max-height:640px}
 .mmenu-in{padding:8px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column}
 .mmenu a.mlink{color:var(--text);text-decoration:none;font:700 19px Sora,Inter,sans-serif;padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .mmenu a.mlink::after{content:"→";color:#f472b6;font-size:16px}
-.mmenu .mrow{display:flex;gap:10px;margin-top:18px}
-.mmenu .mrow .btn{flex:1;text-align:center;padding:14px 10px;font-size:14px}
-.mmenu .theme-btn{width:100%;height:48px;min-height:48px;justify-content:center;margin-top:12px;padding:13px 16px;border-radius:999px;flex:0 0 auto}
+.mmenu .mrow{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.mmenu .mrow .btn{flex:1 1 0;min-height:56px;padding:12px 10px;font-size:14px;line-height:1.25}
+.mmenu .theme-btn{width:100%;height:54px;min-height:54px;justify-content:center;margin-top:12px;padding:13px 16px;border-radius:999px;flex:0 0 auto}
 .mmenu .theme-btn .tlabel{display:inline}
 @media(max-width:900px){
 .burger{display:flex}
@@ -81,7 +81,8 @@ header .btn-sm{padding:9px 12px;font-size:11.5px;white-space:nowrap}
 .eyebrow{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--chip)}
 .hero h1{font-size:clamp(46px,9vw,104px);font-weight:800;margin:26px auto 22px;max-width:1000px}
 .hero p{font-size:clamp(17px,2.4vw,21px);color:var(--soft);max-width:680px;margin:0 auto 36px}
-.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta{display:flex;gap:16px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+@media(max-width:620px){.cta{flex-direction:column;gap:12px}.cta .btn{width:100%;min-height:56px;padding:14px 20px}}
 .hero-art{margin:64px auto 0;max-width:1080px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--illus)}
 .hero-art svg{width:100%;height:auto;display:block}
 .float{animation:float 5s ease-in-out infinite}
@@ -127,14 +128,15 @@ footer h2{margin:0 auto 30px;font-size:clamp(40px,7vw,76px)}
 .foot-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:54px 0 22px}
 .foot-links a{color:var(--text);text-decoration:none;font-weight:600}
 .copy{color:var(--mut);font-size:14px}
-.wa{position:fixed;right:20px;bottom:20px;z-index:70;background:#22c55e;color:#fff;padding:15px 24px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 16px 40px rgba(34,197,94,.45)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:#22c55e;color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;box-shadow:0 16px 40px rgba(34,197,94,.45);transition:opacity .25s,transform .25s}
+body.menu-open .wa{opacity:0;pointer-events:none;transform:translateY(12px)}
 .lead-form{max-width:640px;margin:48px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,44px);text-align:left;box-shadow:var(--shadow)}
 .lead-form label{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
 .lead-form label:first-child{margin-top:0}
 .lead-form input,.lead-form select,.lead-form textarea{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--chip);color:var(--text);font:500 16px Inter,sans-serif;outline:none;transition:.25s}
 .lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{border-color:#a78bfa}
 .lead-form select option{color:#141422}
-.lead-form button{width:100%;margin-top:26px;border:0;cursor:pointer;font:700 16px Inter,sans-serif}
+.lead-form button{width:100%;min-height:56px;margin-top:26px;border:0;cursor:pointer;font:700 16px Inter,sans-serif}
 .lead-form .err{color:#f472b6;font-weight:600;font-size:14px;margin-top:14px;min-height:20px}
 .lead-form .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .thanks{text-align:center;padding:20px 0}.thanks h3{font-size:28px;margin-bottom:12px}.thanks p{color:var(--mut);margin-bottom:26px}
@@ -329,8 +331,8 @@ function cycleTheme(){const cur=document.documentElement.dataset.theme||'dark';c
 btn.addEventListener('click',cycleTheme);if(btnM)btnM.addEventListener('click',cycleTheme);
 // Hamburger menu
 const burger=document.getElementById('burgerBtn'),mMenu=document.getElementById('mMenu');
-function closeMenu(){mMenu.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu')}
-burger.addEventListener('click',()=>{const open=mMenu.classList.toggle('open');burger.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu')});
+function closeMenu(){mMenu.classList.remove('open');burger.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu')}
+burger.addEventListener('click',()=>{const open=mMenu.classList.toggle('open');burger.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu')});
 mMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 // Lead form -> audit tool backend (leads land in audit admin, source=website-form)
 const lf=document.getElementById('leadForm');
