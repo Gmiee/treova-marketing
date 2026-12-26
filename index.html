@@ -11,7 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('treova-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+section[id],footer[id]{scroll-margin-top:20px}
+@media(max-width:900px){html{scroll-padding-top:80px}section[id],footer[id]{scroll-margin-top:14px}}
 :root{--grad:linear-gradient(92deg,#2563eb,#7c3aed 48%,#db2777)}
 html[data-theme="dark"]{--bg:#0a0a12;--surface:#12121e;--text:#fff;--soft:#d6d6e4;--mut:#a7a7b8;--line:rgba(255,255,255,.1);--header:rgba(10,10,18,.72);--chip:rgba(255,255,255,.06);--illus:linear-gradient(145deg,#17172a,#10101c);--logo-filter:brightness(0) invert(1);--mesh-op:1;--shadow:0 40px 100px rgba(0,0,0,.6)}
 html[data-theme="night"]{--bg:#000;--surface:#06060b;--text:#eceaf4;--soft:#b9b6c9;--mut:#8b889e;--line:rgba(255,255,255,.07);--header:rgba(0,0,0,.82);--chip:rgba(255,255,255,.04);--illus:linear-gradient(145deg,#0b0b16,#050508);--logo-filter:brightness(0) invert(1);--mesh-op:.45;--shadow:0 40px 100px rgba(0,0,0,.9)}
