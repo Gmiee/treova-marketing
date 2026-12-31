@@ -266,7 +266,7 @@ html.loader-seen #loader{display:none}
 .wordfill .w{opacity:.2;transition:opacity .25s linear}
 .wordfill .w.on{opacity:1}
 .foot-word{font:800 clamp(58px,13vw,168px)/1 Sora,Inter,sans-serif;letter-spacing:.04em;margin:56px 0 6px;color:transparent;-webkit-text-stroke:1.5px var(--mut);opacity:.34;user-select:none}
-#toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--header);backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
+#toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--header);backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
 #toTop:hover{border-color:#f472b6;transform:translateY(-3px)}
 .spin-badge{position:absolute;right:5%;top:190px;width:104px;height:104px;z-index:2;pointer-events:none;animation:spinSlow 14s linear infinite;opacity:.9}
@@ -581,7 +581,7 @@ footer h2{font-size:clamp(36px,10vw,52px)}
 <div class="foot-word reveal" aria-hidden="true">TREOVA</div><div class="foot-links"><a href="tel:+918320417408">📞 +91 83204 17408</a><a href="mailto:info.treova@gmail.com">✉️ info.treova@gmail.com</a><a href="https://instagram.com/treova_marketing" target="_blank" rel="noopener">📷 Instagram: @treova_marketing</a></div>
 <p class="copy">© 2026 Treova · Creative. Digital. AI Powered.</p>
 </div></footer>
-<button id="toTop" aria-label="Back to top">↑</button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
+<button id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
 <script>
 const words=['SEO','META ADS','SOCIAL MEDIA','BRANDING','VIDEO','GOOGLE GROWTH','AI POWERED','LEAD GENERATION'];
 const seq=words.map(w=>'<span>'+w+' ✦</span>').join('');
