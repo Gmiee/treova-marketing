@@ -267,8 +267,9 @@ html.loader-seen #loader{display:none}
 .wordfill .w.on{opacity:1}
 .foot-word{font:800 clamp(58px,13vw,168px)/1 Sora,Inter,sans-serif;letter-spacing:.04em;margin:56px 0 6px;color:transparent;-webkit-text-stroke:1.5px var(--mut);opacity:.34;user-select:none}
 #toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--header);backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
+#toTop svg{display:block;margin:auto;flex:0 0 auto}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
-#toTop:hover{border-color:#f472b6;transform:translateY(-3px)}
+#toTop:hover{border-color:#f472b6;transform:none}
 .spin-badge{position:absolute;right:5%;top:190px;width:104px;height:104px;z-index:2;pointer-events:none;animation:spinSlow 14s linear infinite;opacity:.9}
 .spin-badge text{font:700 10.5px Inter,sans-serif;letter-spacing:.24em;fill:var(--mut)}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
