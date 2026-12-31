@@ -267,11 +267,11 @@ html.loader-seen #loader{display:none}
 .wordfill .w.on{opacity:1}
 .foot-word{font:800 clamp(58px,13vw,168px)/1 Sora,Inter,sans-serif;letter-spacing:.04em;margin:56px 0 6px;color:transparent;-webkit-text-stroke:1.5px var(--mut);opacity:.34;user-select:none}
 #toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--header);backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
-#toTop{background:var(--surface);color:#be185d;border:2px solid #be185d;box-shadow:0 10px 28px rgba(20,20,40,.18)}
-#toTop svg{display:block;margin:auto;flex:0 0 auto;width:22px;height:22px;color:#be185d}
-#toTop svg path{stroke:#be185d}
+#toTop{background:#ffffff;color:#000000;border:2px solid #000000;box-shadow:0 10px 28px rgba(20,20,40,.18);font-size:26px;font-weight:800}
+html[data-theme="dark"] #toTop{background:#0a0a12;color:#ffffff;border-color:#ffffff}
+html[data-theme="night"] #toTop{background:#000000;color:#ffffff;border-color:#ffffff}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
-#toTop:hover{border-color:#f472b6;transform:none}
+#toTop:hover{transform:none}
 .spin-badge{position:absolute;right:5%;top:190px;width:104px;height:104px;z-index:2;pointer-events:none;animation:spinSlow 14s linear infinite;opacity:.9}
 .spin-badge text{font:700 10.5px Inter,sans-serif;letter-spacing:.24em;fill:var(--mut)}
 @keyframes spinSlow{to{transform:rotate(360deg)}}
@@ -418,9 +418,8 @@ body.menu-open #toTop{opacity:0!important;pointer-events:none!important}
 <rect x="482" y="265" width="44" height="117" rx="10" fill="#a78bfa"/>
 <rect x="548" y="230" width="44" height="152" rx="10" fill="#e879f9"/>
 <rect x="614" y="190" width="44" height="192" rx="10" fill="url(#g1)"/>
-<line x1="362" y1="311" x2="688" y2="152" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity=".85"/>
 <line x1="362" y1="311" x2="688" y2="152" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/>
-<path d="M712 140 L690 164 L680 142 Z" fill="#f472b6" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M712 140 L690 164 L680 142 Z" fill="#f472b6" stroke="#f472b6" stroke-width="3" stroke-linejoin="round"/>
 <!-- KPI chips -->
 <g class="float"><rect x="676" y="196" width="78" height="40" rx="20" fill="url(#g1)"/><path d="M696 216 l10 10 18-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="float2"><rect x="336" y="166" width="96" height="40" rx="20" fill="var(--chip)" stroke="var(--line)"/><circle cx="360" cy="186" r="9" fill="#f472b6"/><rect x="378" y="179" width="40" height="6" rx="3" fill="var(--mut)"/><rect x="378" y="191" width="28" height="6" rx="3" fill="var(--mut)" opacity=".6"/></g>
@@ -594,7 +593,7 @@ body.menu-open #toTop{opacity:0!important;pointer-events:none!important}
 <div class="foot-word reveal" aria-hidden="true">TREOVA</div><div class="foot-links"><a href="tel:+918320417408">📞 +91 83204 17408</a><a href="mailto:info.treova@gmail.com">✉️ info.treova@gmail.com</a><a href="https://instagram.com/treova_marketing" target="_blank" rel="noopener">📷 Instagram: @treova_marketing</a></div>
 <p class="copy">© 2026 Treova · Creative. Digital. AI Powered.</p>
 </div></footer>
-<!-- treova-build:2026-12-31-top-arrow-v4 --><button id="toTop" type="button" aria-label="Back to top" style="background:#ffffff;color:#be185d;border:2px solid #be185d;font-size:26px;font-weight:800;line-height:1"><span aria-hidden="true" style="display:block;color:#be185d;font-size:26px;font-weight:800;line-height:1;transform:translateY(-1px)">&#8593;</span></button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
+<!-- treova-build:2026-12-31-top-arrow-v5 --><button id="toTop" type="button" aria-label="Back to top"><span aria-hidden="true" style="display:block;line-height:1;transform:translateY(-1px)">&#8593;</span></button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
 <script>
 const words=['SEO','META ADS','SOCIAL MEDIA','BRANDING','VIDEO','GOOGLE GROWTH','AI POWERED','LEAD GENERATION'];
 const seq=words.map(w=>'<span>'+w+' ✦</span>').join('');
