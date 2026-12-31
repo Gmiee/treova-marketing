@@ -354,6 +354,11 @@ footer h2{font-size:clamp(36px,10vw,52px)}
 .mmenu .mrow{margin-top:12px}.mmenu .mrow .btn{min-height:48px}
 .mmenu .theme-btn{height:46px;min-height:46px}
 }
+
+/* Full-screen blur hamburger overlay */
+.mmenu{position:fixed;inset:0;height:100dvh;max-height:none!important;background:var(--header);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-top:none;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px);transition:opacity .35s ease,transform .35s ease,visibility .35s;overflow-y:auto;overscroll-behavior:contain;z-index:-1}
+.mmenu.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;max-height:none!important}
+.mmenu-in{min-height:100%;padding:calc(92px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));justify-content:flex-start}
 </style></head><body><div id="loader" aria-hidden="true"><div class="l-logo">TRE<span class="grad">O</span>VA</div><div class="l-bar"><i id="loaderBar"></i></div><div class="l-num"><span id="loaderNum">0</span>%</div></div><div id="scrollProgress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
