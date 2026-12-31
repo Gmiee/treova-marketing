@@ -267,7 +267,9 @@ html.loader-seen #loader{display:none}
 .wordfill .w.on{opacity:1}
 .foot-word{font:800 clamp(58px,13vw,168px)/1 Sora,Inter,sans-serif;letter-spacing:.04em;margin:56px 0 6px;color:transparent;-webkit-text-stroke:1.5px var(--mut);opacity:.34;user-select:none}
 #toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--header);backdrop-filter:blur(12px);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
-#toTop svg{display:block;margin:auto;flex:0 0 auto}
+#toTop{background:var(--surface);border-color:rgba(219,39,119,.45);box-shadow:0 10px 28px rgba(20,20,40,.18)}
+#toTop svg{display:block;margin:auto;flex:0 0 auto;width:22px;height:22px;color:var(--text)}
+#toTop svg path{stroke:currentColor}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
 #toTop:hover{border-color:#f472b6;transform:none}
 .spin-badge{position:absolute;right:5%;top:190px;width:104px;height:104px;z-index:2;pointer-events:none;animation:spinSlow 14s linear infinite;opacity:.9}
@@ -416,8 +418,8 @@ body.menu-open #toTop{opacity:0!important;pointer-events:none!important}
 <rect x="482" y="248" width="44" height="134" rx="10" fill="#a78bfa"/>
 <rect x="548" y="206" width="44" height="176" rx="10" fill="#e879f9"/>
 <rect x="614" y="160" width="44" height="222" rx="10" fill="url(#g1)"/>
-<polyline points="372,306 438,272 504,230 570,188 636,140 712,116" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/>
-<path d="M712 116 l-26 2 14 22z" fill="#f472b6"/>
+<polyline points="372,306 438,272 504,232 570,196 636,162 706,141" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M718 138 L692 156 L686 134 Z" fill="#f472b6"/>
 <!-- KPI chips -->
 <g class="float"><rect x="676" y="196" width="78" height="40" rx="20" fill="url(#g1)"/><path d="M696 216 l10 10 18-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="float2"><rect x="336" y="166" width="96" height="40" rx="20" fill="var(--chip)" stroke="var(--line)"/><circle cx="360" cy="186" r="9" fill="#f472b6"/><rect x="378" y="179" width="40" height="6" rx="3" fill="var(--mut)"/><rect x="378" y="191" width="28" height="6" rx="3" fill="var(--mut)" opacity=".6"/></g>
@@ -591,7 +593,7 @@ body.menu-open #toTop{opacity:0!important;pointer-events:none!important}
 <div class="foot-word reveal" aria-hidden="true">TREOVA</div><div class="foot-links"><a href="tel:+918320417408">📞 +91 83204 17408</a><a href="mailto:info.treova@gmail.com">✉️ info.treova@gmail.com</a><a href="https://instagram.com/treova_marketing" target="_blank" rel="noopener">📷 Instagram: @treova_marketing</a></div>
 <p class="copy">© 2026 Treova · Creative. Digital. AI Powered.</p>
 </div></footer>
-<button id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
+<button id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><a class="wa" href="https://wa.me/918320417408?text=Hi%20Treova%2C%20I%20want%20a%20free%20marketing%20audit%20for%20my%20business">WhatsApp Us</a>
 <script>
 const words=['SEO','META ADS','SOCIAL MEDIA','BRANDING','VIDEO','GOOGLE GROWTH','AI POWERED','LEAD GENERATION'];
 const seq=words.map(w=>'<span>'+w+' ✦</span>').join('');
@@ -685,7 +687,7 @@ var prog=document.getElementById('scrollProgress'),toTop=document.getElementById
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  if(prog)prog.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
- if(toTop)toTop.classList.toggle('show',y>700);
+ if(toTop)toTop.classList.toggle('show',y>400);
  if(!reduced&&y<innerHeight*1.2){if(art)art.style.transform='translateY('+Math.min(y*.045,26)+'px)';
   if(mesh)mesh.style.translate='0 '+Math.min(y*.12,90)+'px'}
  if(words.length){var r=wf.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(r.height+innerHeight*.45);
